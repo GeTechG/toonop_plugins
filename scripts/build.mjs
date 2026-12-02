@@ -217,3 +217,98 @@ for (const dir of dirs) {
 
 await writeFile(path.join(out, 'index.json'), `${JSON.stringify({ api: PLUGIN_API, plugins }, null, 2)}\n`);
 console.log(`catalog: ${plugins.length} plugin(s) in dist/index.json`);
+
+// Data-only raster brush packs (`brushes/packs.json` -> `dist/brushes/index.json`)
+const RESERVED_PACK_IDS = new Set(['toonop', 'builtin', 'core', 'geometry', 'default']);
+const PACK_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+const SEMVER_RE = /^\d+\.\d+\.\d+$/;
+const PACK_EXTS = ['.toonbrush', '.bundle'];
+const PREVIEW_EXTS = ['.png', '.webp', '.jpg', '.jpeg', '.svg'];
+const MAX_PACK_BYTES = 64 * 1024 * 1024;
+
+function assertSafeBrushRelPath(rel, allowedExts, label) {
+  if (typeof rel !== 'string' || !rel.trim() || rel.startsWith('/') || rel.includes('\\')) {
+    fail(`${label}: "${rel}" must be a relative path inside brushes/`);
+  }
+  const normalized = path.posix.normalize(rel.trim());
+  if (normalized === '.' || normalized === '..' || normalized.startsWith('../') || path.posix.isAbsolute(normalized)) {
+    fail(`${label}: unsafe path "${rel}"`);
+  }
+  const lower = normalized.toLowerCase();
+  if (!allowedExts.some((ext) => lower.endsWith(ext))) {
+    fail(`${label}: "${rel}" must end with ${allowedExts.join(' or ')}`);
+  }
+  return normalized;
+}
+
+const brushesRoot = path.join(root, 'brushes');
+const brushesOut = path.join(out, 'brushes');
+await mkdir(brushesOut, { recursive: true });
+
+const packsRaw = await readFile(path.join(brushesRoot, 'packs.json'), 'utf8').then(JSON.parse, (err) => {
+  if (err && err.code === 'ENOENT') return { packs: [] };
+  fail(`brushes/packs.json is invalid: ${err instanceof Error ? err.message : err}`);
+});
+if (!packsRaw || typeof packsRaw !== 'object' || !Array.isArray(packsRaw.packs)) {
+  fail('brushes/packs.json must contain a "packs" array');
+}
+
+const seenPackIds = new Set();
+const packs = [];
+for (const raw of packsRaw.packs) {
+  if (!raw || typeof raw !== 'object') {
+    fail('brushes/packs.json entry must be an object');
+  }
+  const id = typeof raw.id === 'string' ? raw.id.trim() : '';
+  if (!PACK_ID_RE.test(id) || RESERVED_PACK_IDS.has(id)) {
+    fail(`brush pack "${raw.id}" has invalid or reserved id`);
+  }
+  if (seenPackIds.has(id)) {
+    fail(`duplicate brush pack id "${id}" in brushes/packs.json`);
+  }
+  seenPackIds.add(id);
+
+  if (typeof raw.version !== 'string' || !SEMVER_RE.test(raw.version)) {
+    fail(`brush pack "${id}": version must look like 1.2.3, not "${raw.version}"`);
+  }
+  if (!hasText(raw.name)) {
+    fail(`brush pack "${id}": name must not be empty`);
+  }
+
+  const entryRel = assertSafeBrushRelPath(raw.entry, PACK_EXTS, `brush pack "${id}" entry`);
+  const entrySrc = path.join(brushesRoot, entryRel);
+  const entryBytes = await readFile(entrySrc).catch(() => fail(`brush pack "${id}": missing archive ${entryRel}`));
+  if (entryBytes.byteLength === 0 || entryBytes.byteLength > MAX_PACK_BYTES) {
+    fail(`brush pack "${id}": archive size out of bounds (1..${MAX_PACK_BYTES} bytes)`);
+  }
+  const sha256 = createHash('sha256').update(entryBytes).digest('hex');
+
+  const entryDest = path.join(brushesOut, entryRel);
+  await mkdir(path.dirname(entryDest), { recursive: true });
+  await cp(entrySrc, entryDest);
+
+  let previewRel;
+  if (raw.preview !== undefined) {
+    previewRel = assertSafeBrushRelPath(raw.preview, PREVIEW_EXTS, `brush pack "${id}" preview`);
+    const previewSrc = path.join(brushesRoot, previewRel);
+    await stat(previewSrc).catch(() => fail(`brush pack "${id}": missing preview ${previewRel}`));
+    const previewDest = path.join(brushesOut, previewRel);
+    await mkdir(path.dirname(previewDest), { recursive: true });
+    await cp(previewSrc, previewDest);
+  }
+
+  packs.push({
+    id,
+    version: raw.version,
+    schema: 1,
+    name: raw.name,
+    ...(hasText(raw.description) ? { description: raw.description } : {}),
+    ...(previewRel ? { preview: previewRel } : {}),
+    entry: entryRel,
+    sha256,
+    size: entryBytes.byteLength,
+  });
+}
+
+await writeFile(path.join(brushesOut, 'index.json'), `${JSON.stringify({ schema: 1, packs }, null, 2)}\n`);
+console.log(`brushes: ${packs.length} pack(s) in dist/brushes/index.json`);

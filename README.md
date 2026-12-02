@@ -59,6 +59,36 @@ Canvas 2D (`PluginCanvas`) в документных единицах. Ласт�
 `destination-out` и режет только то, что нарисовано до него в этой ячейке.
 Пример — [`plugins/svg-export`](plugins/svg-export).
 
+## Паки кистей
+
+Этот же репозиторий раздаёт официальный каталог наборов растровых кистей (только
+данные — `.toonbrush` или `.bundle`, без исполнения кода):
+
+```
+https://raw.githubusercontent.com/GeTechG/toonop_plugins/build/brushes/index.json
+```
+
+Файлы наборов складываются в `brushes/` и перечисляются в
+[`brushes/packs.json`](brushes/packs.json):
+
+```json
+{
+  "packs": [
+    {
+      "id": "ink-set",
+      "version": "1.0.0",
+      "name": { "ru": "Тушь", "en": "Inking" },
+      "description": { "ru": "Набор перьев и туши.", "en": "Pens and ink brushes." },
+      "entry": "ink-set.toonbrush"
+    }
+  ]
+}
+```
+
+При запуске `npm run build` скрипт сам считает `sha256` и `size`, копирует
+архивы (и опциональные `preview`) в `dist/brushes/` и собирает
+`dist/brushes/index.json`.
+
 ## Свои языки
 
 Текст плагина — его собственный. Редактор в словарь плагина не пишет, плагин в
