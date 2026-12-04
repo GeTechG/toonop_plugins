@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "id": "pack-1",
+      "version": "1.0.0",
+      "schema": 1,
+      "name": {
+        "ru": "Пак 1",
+        "en": "Pack 1"
+      },
+      "description": {
+        "ru": "Пять кистей для лайна, растушёвки, теней и быстрых скетчей.",
+        "en": "Five brushes for linework, blending, shading, and quick sketches."
+      },
+      "preview": "clip-studio-studies/pack-1.png",
+      "entry": "clip-studio-studies/pack-1.toonbrush",
+      "sha256": "cf8a235d3d528e24037ec098c9181bce7d044b4c81f6d29478cd154e0d8f3c40",
+      "size": 21945
+    }
+  ]
+}
