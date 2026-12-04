@@ -1,74 +1,18 @@
 {
   "packs": [
     {
-      "id": "dami-ink-study",
+      "id": "pack-1",
       "version": "1.0.0",
       "name": {
-        "ru": "DAMI PEN 2021 S",
-        "en": "DAMI PEN 2021 S"
+        "ru": "Пак 1",
+        "en": "Pack 1"
       },
       "description": {
-        "ru": "Перо для чёткого лайна с зерном бумаги.",
-        "en": "A textured ink pen for crisp linework."
+        "ru": "Пять кистей для лайна, растушёвки, теней и быстрых скетчей.",
+        "en": "Five brushes for linework, blending, shading, and quick sketches."
       },
-      "entry": "clip-studio-studies/dami-ink-study.toonbrush",
-      "preview": "clip-studio-studies/dami-ink-study.png"
-    },
-    {
-      "id": "paint-and-apply-study",
-      "version": "1.0.0",
-      "name": {
-        "ru": "Paint and apply",
-        "en": "Paint and apply"
-      },
-      "description": {
-        "ru": "Лёгкий нажим растушёвывает рисунок. Сильный нажим и мышь добавляют цвет.",
-        "en": "Light pen pressure blends the drawing. Firm pressure and the mouse add color."
-      },
-      "entry": "clip-studio-studies/paint-and-apply-study.toonbrush",
-      "preview": "clip-studio-studies/paint-and-apply-study.png"
-    },
-    {
-      "id": "fluffy-marker-study",
-      "version": "1.0.0",
-      "name": {
-        "ru": "ASTRO fluffy marker",
-        "en": "ASTRO fluffy marker"
-      },
-      "description": {
-        "ru": "Мягкий маркер для складок и теней. Плотность зависит от нажима.",
-        "en": "A soft marker for folds and shadows, with pressure-sensitive opacity."
-      },
-      "entry": "clip-studio-studies/fluffy-marker-study.toonbrush",
-      "preview": "clip-studio-studies/fluffy-marker-study.png"
-    },
-    {
-      "id": "flat-brush-study",
-      "version": "1.0.0",
-      "name": {
-        "ru": "フラット · плоская кисть",
-        "en": "フラット · Flat Brush"
-      },
-      "description": {
-        "ru": "Прямоугольный наконечник поворачивается от наклона пера.",
-        "en": "A rectangular tip that rotates with pen tilt."
-      },
-      "entry": "clip-studio-studies/flat-brush-study.toonbrush",
-      "preview": "clip-studio-studies/flat-brush-study.png"
-    },
-    {
-      "id": "rough-marker-study",
-      "version": "1.0.0",
-      "name": {
-        "ru": "ラフマーカー · маркер для скетча",
-        "en": "ラフマーカー · Rough Marker"
-      },
-      "description": {
-        "ru": "Мягкий плоский маркер для быстрых скетчей.",
-        "en": "A soft, flat marker for quick sketches."
-      },
-      "entry": "clip-studio-studies/rough-marker-study.toonbrush",
-      "preview": "clip-studio-studies/rough-marker-study.png"
+      "entry": "clip-studio-studies/pack-1.toonbrush",
+      "preview": "clip-studio-studies/pack-1.png"
     }
   ]
 }
