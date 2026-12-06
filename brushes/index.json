@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "id": "pack-1",
+      "version": "1.0.1",
+      "schema": 1,
+      "name": {
+        "ru": "набор Мариши",
+        "en": "MarieBela Pack"
+      },
+      "description": {
+        "ru": "Пять кистей для лайна, растушёвки, теней и быстрых скетчей.",
+        "en": "Five brushes for linework, blending, shading, and quick sketches."
+      },
+      "preview": "clip-studio-studies/pack-1.png",
+      "entry": "clip-studio-studies/pack-1.toonbrush",
+      "sha256": "a8ceeeb4b12d0a802ee8ad86e8b0122e091dac6093a72577281fb227e70027eb",
+      "size": 21921
+    }
+  ]
+}
